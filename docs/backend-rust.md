@@ -10,15 +10,16 @@ Usage: adlc rust [OPTION...] files...
           --manifest=FILE        Write a manifest file recording generated files
           --generate-transitive  Also generate code for the transitive dependencies of the specified adl files
           --package=PACKAGE      The language package into which the generated ADL code will be placed
-          --runtime-module=DIR   Set the module where the runtime is located, relative to the crate root
+          --runtime-module=PATH  Set the rust path of the runtime, eg crate::adlrt
           --include-rt           Write the runtime source into --runtime-module
 ```
 
 # The runtime
 
 Generated code needs the ADL custom types — `Map`, `Set`, `Maybe`, `Pair`,
-`Result` and `ByteVector` — and, where annotations are emitted, the
-`AdlAnnotations` derive. There are two ways to supply them.
+`Result` and `ByteVector` — the code for the ADL standard library modules
+(`sys.*`), and, where annotations are emitted, the `AdlAnnotations` derive.
+There are two ways to supply them.
 
 **The `adl_rt` crate**, which is what you get by passing neither option.
 Generated code then refers to it absolutely, as `adl_rt::...`, and the project
@@ -26,20 +27,43 @@ adds one dependency:
 
 ```toml
 [dependencies]
-adl_rt = "0.1"
+adl_rt = "0.2"
 ```
 
-**A module of your own crate**, by passing `--runtime-module`. Its argument is
-relative to the crate root, so `--runtime-module adlrt` makes generated code
-refer to `crate::adlrt::...`. Adding `--include-rt` writes the runtime source
-into that module for you; without it, supplying the module is your problem.
-`--include-rt` on its own is an error, since the default runtime path names a
-crate this compiler has nowhere to write to.
+**A module of your own crate**, by passing `--runtime-module` with its rust
+path, eg `--runtime-module crate::adlrt`, which makes generated code refer to
+`crate::adlrt::...`. Adding `--include-rt` writes the runtime source into that
+module for you; without it, supplying the module is your problem.
+`--include-rt` with a runtime path outside the crate is an error, since this
+compiler has nowhere to write to.
+
+The path is used verbatim, so it may also name a crate other than `adl_rt`,
+eg one renamed in `Cargo.toml`. (Before adl_rt 0.2 the argument was relative to
+the crate root, so `--runtime-module adlrt` must now be written
+`--runtime-module crate::adlrt`.)
 
 The two produce the same types from the same source: `rust/runtime` in this
 repo is both the published crate and what `--include-rt` copies. The crate is
 the direction of travel, and is the only form carrying the `AdlAnnotations`
 re-export.
+
+## The standard library
+
+The rust code for the ADL standard library modules, `sys.types`,
+`sys.annotations`, `sys.dynamic` and `sys.adlast`, is part of the runtime,
+as `<runtime>::sys::...`, eg `adl_rt::sys::adlast::Decl`. adlc never
+generates these modules into your crate: references to them from your ADL
+refer to the runtime, and `--generate-transitive` skips them. So the types are
+shared, and a value of eg `adl_rt::sys::adlast::TypeExpr` can be used directly
+in generated code whose ADL has a field of type `sys.adlast.TypeExpr`.
+
+`sys.adlast` includes ADL's `Json`, so this code depends on `serde_json`.
+
+The runtime's own copy, in `rust/runtime/src/sys`, is generated with
+`--runtime-module super::super`, a relative path that names the runtime root
+from within `sys/<module>.rs`, so the same source works as the crate and when
+copied by `--include-rt`. It is an expected output of the compiler's test
+suite, which fails if it is stale.
 
 # Generated Code
 

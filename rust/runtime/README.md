@@ -8,7 +8,7 @@ you add it to your `Cargo.toml` so that generated code compiles:
 
 ```toml
 [dependencies]
-adl_rt = "0.1"
+adl_rt = "0.2"
 ```
 
 It holds the few things generated code needs that the rust standard library
@@ -19,6 +19,11 @@ does not provide in an ADL compatible form:
   `sys.types` declarations. Each wraps the obvious standard library type and
   gives it ADL's json encoding, which is not the one serde would choose. ADL's
   `Maybe`, for instance, is `{"just": v}` or `"nothing"`, not `v` or `null`.
+- `sys`, the code generated from the ADL standard library: `sys::types`,
+  `sys::annotations`, `sys::dynamic` and `sys::adlast`, the ADL syntax tree as
+  written by `adlc ast`. Generated code for ADL that imports these modules
+  refers to them here, so the types are shared rather than generated into
+  every crate.
 - `AdlAnnotations`, re-exported from the companion [`adl_rt_derive`] crate. It
   is a derive macro, which is why it lives in a crate of its own, and is
   re-exported here so that generated code needs only this one dependency.

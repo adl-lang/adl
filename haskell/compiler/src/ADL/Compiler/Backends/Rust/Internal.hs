@@ -41,10 +41,10 @@ data RustFlags = RustFlags {
   -- relative to the crate root
   rs_module :: RustScopedName,
 
-  -- The rust path at which the runtime is found, used verbatim.
-  -- Either an external crate, as in the default "adl_rt", or a module
-  -- of the crate being generated into, as in "crate::adlrt", which is
-  -- what --runtime-module builds from its argument.
+  -- The rust path at which the runtime is found, used verbatim, as
+  -- given to --runtime-module. Either an external crate, as in the
+  -- default "adl_rt", or a module of the crate being generated into,
+  -- as in "crate::adlrt", or "crate" for the runtime crate itself.
   rs_runtimeModule :: RustScopedName,
 
   -- Whether to output the runtime code
@@ -56,8 +56,8 @@ data RustFlags = RustFlags {
 defaultRustRuntimeCrate :: T.Text
 defaultRustRuntimeCrate = "adl_rt"
 
--- | The segment --runtime-module's argument is made relative to, and hence
--- the one --include-rt strips back off to get an output directory.
+-- | The first segment of a rust path naming a module of the crate being
+-- generated into, as opposed to an external crate.
 crateRoot :: Ident
 crateRoot = "crate"
 
@@ -451,8 +451,42 @@ getCustomType runtimeModule sn decl = case getTypedAnnotation rustCustomType (d_
 emptyModuleFile :: ModuleName -> RustFlags -> CodeGenProfile -> ModuleFile
 emptyModuleFile mn rf cgp = ModuleFile mn M.empty [] (rustModuleFn rf) cgp (rs_runtimeModule rf)
 
+-- | The rust path of the code generated for an ADL module.
+--
+-- The ADL standard library (the sys.* modules) is part of the runtime, so
+-- its code lives under the runtime path, eg adl_rt::sys::adlast, rather than
+-- being generated afresh into every crate that uses it. Everything else is
+-- generated under --module.
 rustModuleFn :: RustFlags -> RustModuleFn
-rustModuleFn rf = \mn -> RustScopedName (["crate"] <> unRustScopedName (rs_module rf) <> unModuleName mn)
+rustModuleFn rf = \mn -> if isRuntimeModule mn
+  then RustScopedName (unRustScopedName (rs_runtimeModule rf) <> unModuleName mn)
+  else RustScopedName ([crateRoot] <> unRustScopedName (rs_module rf) <> unModuleName mn)
+
+-- | Whether an ADL module is one of the standard library modules provided by
+-- the runtime.
+isRuntimeModule :: ModuleName -> Bool
+isRuntimeModule mn = case unModuleName mn of
+  ("sys":_) -> True
+  _ -> False
+
+-- | Where the code for an ADL module is written, relative to the crate root,
+-- split into the root of the generated tree and the path beneath it.
+--
+-- Nothing for a runtime module, whose code is part of the runtime: either the
+-- runtime crate, or the copy of its source that --include-rt vendors.
+--
+-- The exception is generating that code for the runtime itself, which is
+-- requested with a relative runtime path: --runtime-module super::super. As
+-- every runtime module is sys.<name>, its file is two levels below the
+-- runtime root, so super::super names the root wherever the runtime source
+-- is placed. The code is then written relative to the output directory,
+-- which should be the runtime's source root.
+moduleOutputPath :: RustFlags -> ModuleName -> Maybe ([Ident], [Ident])
+moduleOutputPath rf mn
+  | isRuntimeModule mn = case unRustScopedName (rs_runtimeModule rf) of
+      ("super":_) -> Just ([], unModuleName mn)
+      _ -> Nothing
+  | otherwise = Just (unRustScopedName (rs_module rf), unModuleName mn)
 
 moduleFilePath  :: [Ident] -> FilePath
 moduleFilePath path = joinPath (map T.unpack path)

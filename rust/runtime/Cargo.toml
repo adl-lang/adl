@@ -17,6 +17,8 @@ repository.workspace = true
 authors.workspace = true
 
 [dependencies]
-adl_rt_derive = { path = "../runtime-derive", version = "0.1.0" }
+adl_rt_derive = { path = "../runtime-derive", version = "0.2.0" }
 base64 = { workspace = true }
 serde = { workspace = true }
+# ADL's Json, used by the generated sys modules, is serde_json::Value
+serde_json = { workspace = true }

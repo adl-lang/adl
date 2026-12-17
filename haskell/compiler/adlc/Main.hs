@@ -315,7 +315,7 @@ runRust args = do
       standardOptions <>
       [ generateTransitiveOption setGenerateTransitive
       , rsModuleOption (\s -> updateBackendFlags (\rf -> rf{RS.rs_module=RS.rustScopedName (T.pack s)}))
-      , rsRuntimeModuleOption (\s -> updateBackendFlags (\rf -> rf{RS.rs_runtimeModule=RS.rustScopedName ("crate::" <> T.pack s)}))
+      , rsRuntimeModuleOption (\s -> updateBackendFlags (\rf -> rf{RS.rs_runtimeModule=RS.rustScopedName (T.pack s)}))
       , includeRuntimeOption (updateBackendFlags (\rf ->rf{RS.rs_includeRuntime=True}))
       ]
 
@@ -327,10 +327,10 @@ runRust args = do
     -- No short option: -R is already taken by --module above.
     rsRuntimeModuleOption ufn =
       Option "" ["runtime-module"]
-        (ReqArg ufn "DIR")
-        ("Set the module where the runtime is located, relative to the crate root. "
-         <> "Omit it to reference the published " <> T.unpack RS.defaultRustRuntimeCrate <> " crate "
-         <> "instead, in which case --include-rt has nowhere to write to.")
+        (ReqArg ufn "PATH")
+        ("Set the rust path of the runtime, eg crate::adlrt for a module of this crate. "
+         <> "Defaults to the published " <> T.unpack RS.defaultRustRuntimeCrate <> " crate, "
+         <> "in which case --include-rt has nowhere to write to.")
 
 runShow args0 =
   case args0 of

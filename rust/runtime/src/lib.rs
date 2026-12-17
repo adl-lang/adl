@@ -17,6 +17,9 @@
 //!   type and gives it ADL's json encoding, which is not the one serde would
 //!   choose: ADL's `Maybe`, for instance, is `{"just": v}` or `"nothing"`,
 //!   rather than `v` or `null`.
+//! - [`sys`], the code generated from the ADL standard library (`sys.types`,
+//!   `sys.annotations`, `sys.dynamic` and `sys.adlast`). adlc maps references
+//!   to those modules here, so their types are shared by all generated code.
 //! - [`AdlAnnotations`], re-exported from the companion `adl_rt_derive` crate.
 //!
 //! Paths under [`custom`] mirror the ADL module they implement, because that

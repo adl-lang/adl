@@ -15,16 +15,17 @@ dependencies = [
 
 [[package]]
 name = "adl_rt"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "adl_rt_derive",
  "base64",
  "serde",
+ "serde_json",
 ]
 
 [[package]]
 name = "adl_rt_derive"
-version = "0.1.0"
+version = "0.2.0"
 
 [[package]]
 name = "android_system_properties"

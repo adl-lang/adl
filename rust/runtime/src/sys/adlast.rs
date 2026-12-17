@@ -1,9 +1,9 @@
 // @generated from adl module sys.adlast
 
-use crate::adlrt::custom::sys::types::map::Map;
-use crate::adlrt::custom::sys::types::maybe::Maybe;
 use serde::Deserialize;
 use serde::Serialize;
+use super::super::custom::sys::types::map::Map;
+use super::super::custom::sys::types::maybe::Maybe;
 
 pub type ModuleName = String;
 

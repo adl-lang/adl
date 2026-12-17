@@ -53,13 +53,14 @@ generate af rf fileWriter moduleNames = catchAllExceptions  $ do
   let ms = (if af_generateTransitive af then id else filter (\rm -> m_name rm `elem` moduleNames)) (M.elems rmm)
   mms <- for ms $ \m -> do
     let m' = fullyScopedModule m
-    if generateCode (m_annotations m')
-      then do
-        generateModule rf fileWriter m'
-        return (Just m')
-      else do
-        return Nothing
-  generateModFiles rf fileWriter (catMaybes mms)
+    case moduleOutputPath rf (m_name m') of
+      -- A runtime module, whose code is part of the runtime
+      Nothing -> return Nothing
+      Just (root, path) | generateCode (m_annotations m') -> do
+        generateModule rf fileWriter (root <> path) m'
+        return (Just (root, path))
+      _ -> return Nothing
+  generateModFiles fileWriter (catMaybes mms)
   when (rs_includeRuntime rf) (generateRuntime af rf fileWriter)
 
 generateRuntime :: AdlFlags -> RustFlags -> FileWriter -> EIOT ()
@@ -70,45 +71,40 @@ generateRuntime af rf fileWriter = do
     -- a vendored copy: notably the re-export of the AdlAnnotations derive,
     -- which would not resolve in a project that has only copied this source.
     -- mod.rs is the root of the copied module.
+    -- The copy includes sys/, the generated code for the standard library
+    -- modules, whose paths are relative to the runtime root.
     liftIO $ for_ (S.delete "lib.rs" files) $ \inpath -> do
       content <- LBS.readFile (runtimeLibDir </> inpath)
-      fileWriter (outputDir </> inpath) (adjustContent content)
+      fileWriter (outputDir </> inpath) content
     where
       runtimeLibDir = rustRuntimeDir (rs_libDir rf)
-
-      adjustContent :: LBS.ByteString -> LBS.ByteString
-      adjustContent origLBS = LBS.fromStrict (T.encodeUtf8 newT)
-        where origT = T.decodeUtf8 (LBS.toStrict origLBS)
-              newT = T.replace "crate::adl" ("crate::" <> T.intercalate "::" (unRustScopedName (rs_module rf)))
-                   $ T.replace "crate::adlrt" ("crate::" <> T.intercalate "::" (unRustScopedName (rs_runtimeModule rf)))
-                   $ origT
 
 -- | Where --include-rt writes the runtime source.
 --
 -- The runtime path is used verbatim in generated code, so it is only a place
 -- this compiler can write to when it names a module of the crate being
--- generated into. That is what --runtime-module produces; its absence leaves
--- the path naming an external crate, which is already somebody else's to
--- publish.
+-- generated into, eg crate::adlrt. Otherwise the path names an external
+-- crate, which is already somebody else's to publish.
 runtimeOutputDir :: RustFlags -> EIOT FilePath
 runtimeOutputDir rf = case unRustScopedName (rs_runtimeModule rf) of
   (m:ms) | m == crateRoot -> return (moduleFilePath ms)
   path -> eioError (template
-    "--include-rt writes the runtime into the generated crate, but the runtime is $1. Pass --runtime-module to put it in a module of this crate, or drop --include-rt and depend on the $1 crate."
+    "--include-rt writes the runtime into the generated crate, but the runtime is $1. Pass --runtime-module (eg crate::adlrt) to put it in a module of this crate, or drop --include-rt and depend on the $1 crate."
     [T.intercalate "::" path])
 
 -- | Generate and the rust code for a single ADL module, and
 -- save the resulting code to the  apppropriate file
 generateModule :: RustFlags ->
                   FileWriter ->
+                  [Ident] ->
                   RModule ->
                   EIO T.Text ()
-generateModule rf fileWriter m0 = do
+generateModule rf fileWriter outputPath m0 = do
   let moduleName = m_name m
       m = associateCustomTypes (getCustomType runtimeModule) moduleName m0
       cgp = CodeGenProfile {}
       mf = execState (genModule m) (emptyModuleFile (m_name m) rf cgp)
-      filePath = moduleFilePath (unRustScopedName (rs_module rf) <> unModuleName moduleName) <.> "rs"
+      filePath = moduleFilePath outputPath <.> "rs"
       runtimeModule = rs_runtimeModule rf
   liftIO $ fileWriter filePath (genModuleCode "adlc" mf)
   where
@@ -123,23 +119,30 @@ generateModule rf fileWriter m0 = do
             (Decl_Typedef typedef) -> genTypedef m decl typedef
             (Decl_Newtype ntype)   -> genNewType m decl ntype
 
--- | Generate the tree of mod.rs files that link together the generated code
-generateModFiles :: RustFlags -> FileWriter -> [RModule] -> EIO T.Text ()
-generateModFiles rf fileWriter ms = do
+-- | Generate the tree of mod.rs files that link together the generated code.
+--
+-- Each module is given as the root of its generated tree and its path beneath
+-- that. The mod.rs files are written within each tree. The --module root's
+-- own mod.rs is written, listing the top level ADL modules, as that
+-- module exists only to hold generated code. A runtime root's mod.rs is not,
+-- as the runtime's own source declares the sys module there.
+generateModFiles :: FileWriter -> [([Ident], [Ident])] -> EIO T.Text ()
+generateModFiles fileWriter ms = do
   -- build up the map of required mod files
-  let modfiles :: M.Map [Ident] (S.Set Ident)
+  let modfiles :: M.Map ([Ident],[Ident]) (S.Set Ident)
       modfiles = foldr addParents M.empty ms
-      addParents m map = foldr addParent map (parents m)
-      addParent m = case L.unsnoc m of
-        Just (init, last) -> M.insertWith (<>) init (S.singleton last)
+      addParents (root, path) map = foldr (addParent root (isRuntimeModule (ModuleName path))) map (parents path)
+      addParent root isRuntime m = case L.unsnoc m of
+        Just (init, last) | not (null init && isRuntime) ->
+          M.insertWith (<>) (root, init) (S.singleton last)
         _ -> id
-      parents m = case L.inits (unModuleName (m_name m)) of
+      parents path = case L.inits path of
         (_:ps) -> ps
         _ -> []
-        
+
   -- Write them to the output tree
-  for_ (M.toList modfiles) $ \(parent,children) -> do
-    let filePath = moduleFilePath (unRustScopedName (rs_module rf) <> parent <> ["mod"]) <.> "rs"
+  for_ (M.toList modfiles) $ \((root, parent),children) -> do
+    let filePath = moduleFilePath (root <> parent <> ["mod"]) <.> "rs"
     let content = T.intercalate "\n" ["pub mod " <> child <> ";" | child <- S.toList children]
     liftIO $ fileWriter filePath (LBS.fromStrict (T.encodeUtf8 content))
 

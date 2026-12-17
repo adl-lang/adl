@@ -1,0 +1,1321 @@
+{
+    "sys.adlast": {
+        "annotations": [],
+        "decls": {
+            "Annotations": {
+                "annotations": [],
+                "name": "Annotations",
+                "type_": {
+                    "type_": {
+                        "typeExpr": {
+                            "parameters": [
+                                {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "ScopedName"
+                                        }
+                                    }
+                                },
+                                {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "primitive": "Json"
+                                    }
+                                }
+                            ],
+                            "typeRef": {
+                                "reference": {
+                                    "moduleName": "sys.types",
+                                    "name": "Map"
+                                }
+                            }
+                        },
+                        "typeParams": []
+                    }
+                },
+                "version": "nothing"
+            },
+            "Decl": {
+                "annotations": [],
+                "name": "Decl",
+                "type_": {
+                    "struct_": {
+                        "fields": [
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "name",
+                                "serializedName": "name",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "Ident"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "version",
+                                "serializedName": "version",
+                                "typeExpr": {
+                                    "parameters": [
+                                        {
+                                            "parameters": [],
+                                            "typeRef": {
+                                                "primitive": "Word32"
+                                            }
+                                        }
+                                    ],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.types",
+                                            "name": "Maybe"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "type_",
+                                "serializedName": "type_",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "DeclType"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "annotations",
+                                "serializedName": "annotations",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "Annotations"
+                                        }
+                                    }
+                                }
+                            }
+                        ],
+                        "typeParams": []
+                    }
+                },
+                "version": "nothing"
+            },
+            "DeclType": {
+                "annotations": [],
+                "name": "DeclType",
+                "type_": {
+                    "union_": {
+                        "fields": [
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "struct_",
+                                "serializedName": "struct_",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "Struct"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "union_",
+                                "serializedName": "union_",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "Union"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "type_",
+                                "serializedName": "type_",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "TypeDef"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "newtype_",
+                                "serializedName": "newtype_",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "NewType"
+                                        }
+                                    }
+                                }
+                            }
+                        ],
+                        "typeParams": []
+                    }
+                },
+                "version": "nothing"
+            },
+            "DeclVersions": {
+                "annotations": [],
+                "name": "DeclVersions",
+                "type_": {
+                    "type_": {
+                        "typeExpr": {
+                            "parameters": [
+                                {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "Decl"
+                                        }
+                                    }
+                                }
+                            ],
+                            "typeRef": {
+                                "primitive": "Vector"
+                            }
+                        },
+                        "typeParams": []
+                    }
+                },
+                "version": "nothing"
+            },
+            "Field": {
+                "annotations": [],
+                "name": "Field",
+                "type_": {
+                    "struct_": {
+                        "fields": [
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "name",
+                                "serializedName": "name",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "Ident"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "serializedName",
+                                "serializedName": "serializedName",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "Ident"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "typeExpr",
+                                "serializedName": "typeExpr",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "TypeExpr"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "default",
+                                "serializedName": "default",
+                                "typeExpr": {
+                                    "parameters": [
+                                        {
+                                            "parameters": [],
+                                            "typeRef": {
+                                                "primitive": "Json"
+                                            }
+                                        }
+                                    ],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.types",
+                                            "name": "Maybe"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "annotations",
+                                "serializedName": "annotations",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "Annotations"
+                                        }
+                                    }
+                                }
+                            }
+                        ],
+                        "typeParams": []
+                    }
+                },
+                "version": "nothing"
+            },
+            "Ident": {
+                "annotations": [],
+                "name": "Ident",
+                "type_": {
+                    "type_": {
+                        "typeExpr": {
+                            "parameters": [],
+                            "typeRef": {
+                                "primitive": "String"
+                            }
+                        },
+                        "typeParams": []
+                    }
+                },
+                "version": "nothing"
+            },
+            "Import": {
+                "annotations": [],
+                "name": "Import",
+                "type_": {
+                    "union_": {
+                        "fields": [
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "moduleName",
+                                "serializedName": "moduleName",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "ModuleName"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "scopedName",
+                                "serializedName": "scopedName",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "ScopedName"
+                                        }
+                                    }
+                                }
+                            }
+                        ],
+                        "typeParams": []
+                    }
+                },
+                "version": "nothing"
+            },
+            "Module": {
+                "annotations": [],
+                "name": "Module",
+                "type_": {
+                    "struct_": {
+                        "fields": [
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "name",
+                                "serializedName": "name",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "ModuleName"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "imports",
+                                "serializedName": "imports",
+                                "typeExpr": {
+                                    "parameters": [
+                                        {
+                                            "parameters": [],
+                                            "typeRef": {
+                                                "reference": {
+                                                    "moduleName": "sys.adlast",
+                                                    "name": "Import"
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "typeRef": {
+                                        "primitive": "Vector"
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "decls",
+                                "serializedName": "decls",
+                                "typeExpr": {
+                                    "parameters": [
+                                        {
+                                            "parameters": [],
+                                            "typeRef": {
+                                                "reference": {
+                                                    "moduleName": "sys.adlast",
+                                                    "name": "Decl"
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "typeRef": {
+                                        "primitive": "StringMap"
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "annotations",
+                                "serializedName": "annotations",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "Annotations"
+                                        }
+                                    }
+                                }
+                            }
+                        ],
+                        "typeParams": []
+                    }
+                },
+                "version": "nothing"
+            },
+            "ModuleName": {
+                "annotations": [],
+                "name": "ModuleName",
+                "type_": {
+                    "type_": {
+                        "typeExpr": {
+                            "parameters": [],
+                            "typeRef": {
+                                "primitive": "String"
+                            }
+                        },
+                        "typeParams": []
+                    }
+                },
+                "version": "nothing"
+            },
+            "NewType": {
+                "annotations": [],
+                "name": "NewType",
+                "type_": {
+                    "struct_": {
+                        "fields": [
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "typeParams",
+                                "serializedName": "typeParams",
+                                "typeExpr": {
+                                    "parameters": [
+                                        {
+                                            "parameters": [],
+                                            "typeRef": {
+                                                "reference": {
+                                                    "moduleName": "sys.adlast",
+                                                    "name": "Ident"
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "typeRef": {
+                                        "primitive": "Vector"
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "typeExpr",
+                                "serializedName": "typeExpr",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "TypeExpr"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "default",
+                                "serializedName": "default",
+                                "typeExpr": {
+                                    "parameters": [
+                                        {
+                                            "parameters": [],
+                                            "typeRef": {
+                                                "primitive": "Json"
+                                            }
+                                        }
+                                    ],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.types",
+                                            "name": "Maybe"
+                                        }
+                                    }
+                                }
+                            }
+                        ],
+                        "typeParams": []
+                    }
+                },
+                "version": "nothing"
+            },
+            "ScopedDecl": {
+                "annotations": [],
+                "name": "ScopedDecl",
+                "type_": {
+                    "struct_": {
+                        "fields": [
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "moduleName",
+                                "serializedName": "moduleName",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "ModuleName"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "decl",
+                                "serializedName": "decl",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "Decl"
+                                        }
+                                    }
+                                }
+                            }
+                        ],
+                        "typeParams": []
+                    }
+                },
+                "version": "nothing"
+            },
+            "ScopedName": {
+                "annotations": [],
+                "name": "ScopedName",
+                "type_": {
+                    "struct_": {
+                        "fields": [
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "moduleName",
+                                "serializedName": "moduleName",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "ModuleName"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "name",
+                                "serializedName": "name",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "Ident"
+                                        }
+                                    }
+                                }
+                            }
+                        ],
+                        "typeParams": []
+                    }
+                },
+                "version": "nothing"
+            },
+            "Struct": {
+                "annotations": [],
+                "name": "Struct",
+                "type_": {
+                    "struct_": {
+                        "fields": [
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "typeParams",
+                                "serializedName": "typeParams",
+                                "typeExpr": {
+                                    "parameters": [
+                                        {
+                                            "parameters": [],
+                                            "typeRef": {
+                                                "reference": {
+                                                    "moduleName": "sys.adlast",
+                                                    "name": "Ident"
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "typeRef": {
+                                        "primitive": "Vector"
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "fields",
+                                "serializedName": "fields",
+                                "typeExpr": {
+                                    "parameters": [
+                                        {
+                                            "parameters": [],
+                                            "typeRef": {
+                                                "reference": {
+                                                    "moduleName": "sys.adlast",
+                                                    "name": "Field"
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "typeRef": {
+                                        "primitive": "Vector"
+                                    }
+                                }
+                            }
+                        ],
+                        "typeParams": []
+                    }
+                },
+                "version": "nothing"
+            },
+            "TypeDef": {
+                "annotations": [],
+                "name": "TypeDef",
+                "type_": {
+                    "struct_": {
+                        "fields": [
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "typeParams",
+                                "serializedName": "typeParams",
+                                "typeExpr": {
+                                    "parameters": [
+                                        {
+                                            "parameters": [],
+                                            "typeRef": {
+                                                "reference": {
+                                                    "moduleName": "sys.adlast",
+                                                    "name": "Ident"
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "typeRef": {
+                                        "primitive": "Vector"
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "typeExpr",
+                                "serializedName": "typeExpr",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "TypeExpr"
+                                        }
+                                    }
+                                }
+                            }
+                        ],
+                        "typeParams": []
+                    }
+                },
+                "version": "nothing"
+            },
+            "TypeExpr": {
+                "annotations": [],
+                "name": "TypeExpr",
+                "type_": {
+                    "struct_": {
+                        "fields": [
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "typeRef",
+                                "serializedName": "typeRef",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "TypeRef"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "parameters",
+                                "serializedName": "parameters",
+                                "typeExpr": {
+                                    "parameters": [
+                                        {
+                                            "parameters": [],
+                                            "typeRef": {
+                                                "reference": {
+                                                    "moduleName": "sys.adlast",
+                                                    "name": "TypeExpr"
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "typeRef": {
+                                        "primitive": "Vector"
+                                    }
+                                }
+                            }
+                        ],
+                        "typeParams": []
+                    }
+                },
+                "version": "nothing"
+            },
+            "TypeRef": {
+                "annotations": [],
+                "name": "TypeRef",
+                "type_": {
+                    "union_": {
+                        "fields": [
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "primitive",
+                                "serializedName": "primitive",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "Ident"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "typeParam",
+                                "serializedName": "typeParam",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "Ident"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "reference",
+                                "serializedName": "reference",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "ScopedName"
+                                        }
+                                    }
+                                }
+                            }
+                        ],
+                        "typeParams": []
+                    }
+                },
+                "version": "nothing"
+            },
+            "Union": {
+                "annotations": [],
+                "name": "Union",
+                "type_": {
+                    "struct_": {
+                        "fields": [
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "typeParams",
+                                "serializedName": "typeParams",
+                                "typeExpr": {
+                                    "parameters": [
+                                        {
+                                            "parameters": [],
+                                            "typeRef": {
+                                                "reference": {
+                                                    "moduleName": "sys.adlast",
+                                                    "name": "Ident"
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "typeRef": {
+                                        "primitive": "Vector"
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "fields",
+                                "serializedName": "fields",
+                                "typeExpr": {
+                                    "parameters": [
+                                        {
+                                            "parameters": [],
+                                            "typeRef": {
+                                                "reference": {
+                                                    "moduleName": "sys.adlast",
+                                                    "name": "Field"
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "typeRef": {
+                                        "primitive": "Vector"
+                                    }
+                                }
+                            }
+                        ],
+                        "typeParams": []
+                    }
+                },
+                "version": "nothing"
+            }
+        },
+        "imports": [
+            {
+                "moduleName": "sys.annotations"
+            },
+            {
+                "moduleName": "sys.types"
+            }
+        ],
+        "name": "sys.adlast"
+    },
+    "sys.annotations": {
+        "annotations": [],
+        "decls": {
+            "CustomSerialization": {
+                "annotations": [],
+                "name": "CustomSerialization",
+                "type_": {
+                    "type_": {
+                        "typeExpr": {
+                            "parameters": [],
+                            "typeRef": {
+                                "primitive": "Bool"
+                            }
+                        },
+                        "typeParams": []
+                    }
+                },
+                "version": "nothing"
+            },
+            "Doc": {
+                "annotations": [],
+                "name": "Doc",
+                "type_": {
+                    "type_": {
+                        "typeExpr": {
+                            "parameters": [],
+                            "typeRef": {
+                                "primitive": "String"
+                            }
+                        },
+                        "typeParams": []
+                    }
+                },
+                "version": "nothing"
+            },
+            "SerializedName": {
+                "annotations": [],
+                "name": "SerializedName",
+                "type_": {
+                    "type_": {
+                        "typeExpr": {
+                            "parameters": [],
+                            "typeRef": {
+                                "primitive": "String"
+                            }
+                        },
+                        "typeParams": []
+                    }
+                },
+                "version": "nothing"
+            },
+            "SerializedWithInternalTag": {
+                "annotations": [],
+                "name": "SerializedWithInternalTag",
+                "type_": {
+                    "struct_": {
+                        "fields": [
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "tag",
+                                "serializedName": "tag",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "primitive": "String"
+                                    }
+                                }
+                            }
+                        ],
+                        "typeParams": []
+                    }
+                },
+                "version": "nothing"
+            }
+        },
+        "imports": [],
+        "name": "sys.annotations"
+    },
+    "sys.dynamic": {
+        "annotations": [],
+        "decls": {
+            "Dynamic": {
+                "annotations": [
+                    {
+                        "k": {
+                            "moduleName": "sys.annotations",
+                            "name": "Doc"
+                        },
+                        "v": "A serialised value along with  its type\n"
+                    }
+                ],
+                "name": "Dynamic",
+                "type_": {
+                    "struct_": {
+                        "fields": [
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "typeExpr",
+                                "serializedName": "typeExpr",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.adlast",
+                                            "name": "TypeExpr"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "value",
+                                "serializedName": "value",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "primitive": "Json"
+                                    }
+                                }
+                            }
+                        ],
+                        "typeParams": []
+                    }
+                },
+                "version": "nothing"
+            }
+        },
+        "imports": [
+            {
+                "moduleName": "sys.annotations"
+            },
+            {
+                "scopedName": {
+                    "moduleName": "sys.adlast",
+                    "name": "TypeExpr"
+                }
+            }
+        ],
+        "name": "sys.dynamic"
+    },
+    "sys.types": {
+        "annotations": [],
+        "decls": {
+            "Either": {
+                "annotations": [],
+                "name": "Either",
+                "type_": {
+                    "union_": {
+                        "fields": [
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "left",
+                                "serializedName": "left",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "typeParam": "T1"
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "right",
+                                "serializedName": "right",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "typeParam": "T2"
+                                    }
+                                }
+                            }
+                        ],
+                        "typeParams": [
+                            "T1",
+                            "T2"
+                        ]
+                    }
+                },
+                "version": "nothing"
+            },
+            "Map": {
+                "annotations": [],
+                "name": "Map",
+                "type_": {
+                    "newtype_": {
+                        "default": "nothing",
+                        "typeExpr": {
+                            "parameters": [
+                                {
+                                    "parameters": [
+                                        {
+                                            "parameters": [],
+                                            "typeRef": {
+                                                "typeParam": "K"
+                                            }
+                                        },
+                                        {
+                                            "parameters": [],
+                                            "typeRef": {
+                                                "typeParam": "V"
+                                            }
+                                        }
+                                    ],
+                                    "typeRef": {
+                                        "reference": {
+                                            "moduleName": "sys.types",
+                                            "name": "MapEntry"
+                                        }
+                                    }
+                                }
+                            ],
+                            "typeRef": {
+                                "primitive": "Vector"
+                            }
+                        },
+                        "typeParams": [
+                            "K",
+                            "V"
+                        ]
+                    }
+                },
+                "version": "nothing"
+            },
+            "MapEntry": {
+                "annotations": [],
+                "name": "MapEntry",
+                "type_": {
+                    "struct_": {
+                        "fields": [
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "key",
+                                "serializedName": "k",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "typeParam": "K"
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "value",
+                                "serializedName": "v",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "typeParam": "V"
+                                    }
+                                }
+                            }
+                        ],
+                        "typeParams": [
+                            "K",
+                            "V"
+                        ]
+                    }
+                },
+                "version": "nothing"
+            },
+            "Maybe": {
+                "annotations": [],
+                "name": "Maybe",
+                "type_": {
+                    "union_": {
+                        "fields": [
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "nothing",
+                                "serializedName": "nothing",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "primitive": "Void"
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "just",
+                                "serializedName": "just",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "typeParam": "T"
+                                    }
+                                }
+                            }
+                        ],
+                        "typeParams": [
+                            "T"
+                        ]
+                    }
+                },
+                "version": "nothing"
+            },
+            "Pair": {
+                "annotations": [],
+                "name": "Pair",
+                "type_": {
+                    "struct_": {
+                        "fields": [
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "v1",
+                                "serializedName": "v1",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "typeParam": "T1"
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "v2",
+                                "serializedName": "v2",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "typeParam": "T2"
+                                    }
+                                }
+                            }
+                        ],
+                        "typeParams": [
+                            "T1",
+                            "T2"
+                        ]
+                    }
+                },
+                "version": "nothing"
+            },
+            "Result": {
+                "annotations": [],
+                "name": "Result",
+                "type_": {
+                    "union_": {
+                        "fields": [
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "ok",
+                                "serializedName": "ok",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "typeParam": "T"
+                                    }
+                                }
+                            },
+                            {
+                                "annotations": [],
+                                "default": "nothing",
+                                "name": "error",
+                                "serializedName": "error",
+                                "typeExpr": {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "typeParam": "E"
+                                    }
+                                }
+                            }
+                        ],
+                        "typeParams": [
+                            "T",
+                            "E"
+                        ]
+                    }
+                },
+                "version": "nothing"
+            },
+            "Set": {
+                "annotations": [],
+                "name": "Set",
+                "type_": {
+                    "newtype_": {
+                        "default": "nothing",
+                        "typeExpr": {
+                            "parameters": [
+                                {
+                                    "parameters": [],
+                                    "typeRef": {
+                                        "typeParam": "T"
+                                    }
+                                }
+                            ],
+                            "typeRef": {
+                                "primitive": "Vector"
+                            }
+                        },
+                        "typeParams": [
+                            "T"
+                        ]
+                    }
+                },
+                "version": "nothing"
+            }
+        },
+        "imports": [
+            {
+                "moduleName": "sys.annotations"
+            }
+        ],
+        "name": "sys.types"
+    }
+}

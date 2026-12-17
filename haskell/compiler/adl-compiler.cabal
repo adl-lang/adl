@@ -66,6 +66,11 @@ data-files:           lib/adl/adlc/config/cpp.adl
                     , lib/rust/runtime/src/custom/sys/types/set.rs
                     , lib/rust/runtime/src/custom/sys/types/mapentry.rs
                     , lib/rust/runtime/src/mod.rs
+                    , lib/rust/runtime/src/sys/mod.rs
+                    , lib/rust/runtime/src/sys/adlast.rs
+                    , lib/rust/runtime/src/sys/annotations.rs
+                    , lib/rust/runtime/src/sys/dynamic.rs
+                    , lib/rust/runtime/src/sys/types.rs
 
 executable adlc
   main-is:            Main.hs

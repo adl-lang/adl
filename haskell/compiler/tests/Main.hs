@@ -183,7 +183,7 @@ runRsBackend ipaths moduleNameStrs epath rsModule = do
       js = RS.RustFlags {
         RS.rs_libDir = ".",
         RS.rs_module = RS.rustScopedName rsModule,
-        -- As --runtime-module adlrt: the goldens are compiled by rust/tests,
+        -- As --runtime-module crate::adlrt: the goldens are compiled by rust/tests,
         -- which vendors the runtime as a module rather than depending on the
         -- published crate.
         RS.rs_runtimeModule = RS.rustScopedName "crate::adlrt",
@@ -194,6 +194,35 @@ runRsBackend ipaths moduleNameStrs epath rsModule = do
     moduleNames <- mapM parseModuleName moduleNameStrs
     RS.generate af js fileWriter moduleNames
   processCompilerOutput epath tempDir er
+
+-- | Generate the standard library modules as the runtime holds them, ie with
+-- the relative runtime path that adl_rt is generated with, and compare the
+-- result with the runtime's source: rust/runtime/src/sys is a golden output.
+runRsRuntimeSys :: IO CodeGenResult
+runRsRuntimeSys = do
+  tdir <- getTemporaryDirectory
+  tempDir <- createTempDirectory tdir "adlt.test."
+  let af = adlFlags{af_searchPath=[stdsrc],af_mergeFileExtensions=["adl-rs"]}
+      js = RS.RustFlags {
+        RS.rs_libDir = ".",
+        RS.rs_module = RS.rustScopedName "adl",
+        RS.rs_runtimeModule = RS.rustScopedName "super::super",
+        RS.rs_includeRuntime = False
+      }
+      fileWriter = writeOutputFile (OutputArgs (\_ -> return ()) False tempDir Nothing)
+  er <- unEIO $ do
+    moduleNames <- mapM parseModuleName ["sys.types", "sys.annotations", "sys.adlast", "sys.dynamic"]
+    RS.generate af js fileWriter moduleNames
+  case er of
+    Left err -> do
+      removeDirectoryRecursive tempDir
+      return (CompilerFailed err)
+    Right () -> do
+      -- removes the sys dir when it matches, leaving the empty temp dir
+      r <- processCompilerOutput "../../../rust/runtime/src/sys" (tempDir </> "sys") er
+      case r of
+        MatchOutput -> removeDirectoryRecursive tempDir >> return r
+        _ -> return r
 
 stdsrc :: FilePath
 stdsrc = "../../../haskell/compiler/lib/adl"
@@ -478,6 +507,9 @@ runTests = do
           `shouldReturn` MatchOutput
     it "generates correct keys for stringmap literals" $ do
       collectResults (runRsBackend [stdsrc,"test29/input"] ["test29"] "test29/rs-output" "test29::adl")
+        `shouldReturn` MatchOutput
+    it "generates the standard library code held by the runtime" $ do
+      collectResults runRsRuntimeSys
         `shouldReturn` MatchOutput
 
   where

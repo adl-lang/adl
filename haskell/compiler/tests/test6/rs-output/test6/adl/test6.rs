@@ -4,7 +4,7 @@ use crate::adlrt::custom::sys::types::map::Map;
 use crate::adlrt::custom::sys::types::maybe::Maybe;
 use crate::adlrt::custom::sys::types::pair::Pair;
 use crate::adlrt::custom::sys::types::set::Set;
-use crate::test6::adl::sys::types::Either;
+use crate::adlrt::sys::types::Either;
 use serde::Deserialize;
 use serde::Serialize;
 
